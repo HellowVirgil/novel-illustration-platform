@@ -1,0 +1,102 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// 匿名模式：使用 sessionId 区分用户
+// API Keys 存储在浏览器 localStorage 或加密存储
+
+model User {
+  id          String        @id @default(cuid())
+  sessionId   String        @unique // 匿名会话ID
+  apiKeys     ApiKey?
+  novels      Novel[]
+  collections Collection[]
+  createdAt   DateTime      @default(now())
+}
+
+model ApiKey {
+  id               String  @id @default(cuid())
+  userId           String  @unique
+  user             User    @relation(fields: [userId], references: [id])
+  zenmuxKeyEncrypted String
+  zenmuxKeyIV      String
+  imageApiProvider String? @default("gemini-3.1-flash") // gemini-3.1-flash or gemini-3.1-pro
+}
+
+model Novel {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  title       String
+  author      String?
+  summary     String
+  genre       String?
+  themes      String
+  status      String   @default("PENDING") // PENDING, ANALYZING, CHARACTERS_EXTRACTED (小说不追踪插画生成状态)
+  characters  Character[]
+  createdAt   DateTime @default(now())
+}
+
+model Character {
+  id                 String   @id @default(cuid())
+  novelId            String
+  novel              Novel    @relation(fields: [novelId], references: [id])
+  name               String
+  role               String
+  description        String
+  physicalAppearance String?
+  clothing           String?
+  accessories        String?
+  status             String   @default("EXTRACTED") // EXTRACTED, APPROVED, EDITED, GENERATING, COMPLETED, FAILED
+  consistencySeed    String?  // 用于生成一致性图片的种子
+  imagePrompt        String?
+  imageStyle         String?
+  images             Image[]
+}
+
+model Image {
+  id              String          @id @default(cuid())
+  characterId     String
+  character       Character       @relation(fields: [characterId], references: [id])
+  url             String
+  thumbnailUrl    String?
+  prompt          String
+  model           String
+  style           String?
+  description     String? // 图片描述备注
+  consistencySeed String? // 角色一致性种子
+  isFavorite      Boolean         @default(false)
+  collectionItems CollectionItem[]
+  createdAt       DateTime        @default(now())
+}
+
+model Collection {
+  id          String          @id @default(cuid())
+  userId      String
+  user        User            @relation(fields: [userId], references: [id])
+  title       String
+  description String?
+  isPublic    Boolean         @default(false)
+  shareToken  String?         @unique
+  viewCount   Int             @default(0)
+  items       CollectionItem[]
+  createdAt   DateTime        @default(now())
+}
+
+model CollectionItem {
+  id            String     @id @default(cuid())
+  collectionId  String
+  collection    Collection @relation(fields: [collectionId], references: [id])
+  imageId       String
+  image         Image      @relation(fields: [imageId], references: [id])
+  customCaption String?
+  displayOrder  Int        @default(0)
+}

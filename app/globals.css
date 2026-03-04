@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Artistic warm palette - inspired by vintage book illustrations */
+    --background: 35 60% 97%; /* Warm cream */
+    --foreground: 20 40% 15%; /* Deep warm brown */
+
+    --card: 40 50% 98%;
+    --card-foreground: 20 40% 15%;
+
+    --popover: 40 50% 98%;
+    --popover-foreground: 20 40% 15%;
+
+    /* Rich magenta-purple primary - artistic & creative */
+    --primary: 320 70% 50%;
+    --primary-foreground: 40 60% 98%;
+
+    /* Soft lavender secondary */
+    --secondary: 270 40% 92%;
+    --secondary-foreground: 270 40% 30%;
+
+    --muted: 40 30% 90%;
+    --muted-foreground: 20 20% 45%;
+
+    /* Warm golden accent */
+    --accent: 35 80% 55%;
+    --accent-foreground: 40 60% 98%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 40 60% 98%;
+
+    --border: 30 30% 85%;
+    --input: 30 30% 85%;
+    --ring: 320 70% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom artistic variables */
+    --gradient-primary: linear-gradient(135deg, hsl(320 70% 50%), hsl(280 60% 50%));
+    --gradient-warm: linear-gradient(135deg, hsl(35 80% 55%), hsl(20 70% 55%));
+    --gradient-hero: linear-gradient(180deg, hsl(35 60% 97%) 0%, hsl(40 50% 95%) 100%);
+  }
+
+  .dark {
+    /* Rich dark mode - like a cozy reading nook */
+    --background: 270 30% 8%;
+    --foreground: 40 30% 92%;
+
+    --card: 270 25% 12%;
+    --card-foreground: 40 30% 92%;
+
+    --popover: 270 25% 12%;
+    --popover-foreground: 40 30% 92%;
+
+    --primary: 320 70% 60%;
+    --primary-foreground: 270 30% 8%;
+
+    --secondary: 270 25% 20%;
+    --secondary-foreground: 40 30% 85%;
+
+    --muted: 270 20% 18%;
+    --muted-foreground: 40 20% 60%;
+
+    --accent: 35 80% 60%;
+    --accent-foreground: 270 30% 8%;
+
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 40 30% 92%;
+
+    --border: 270 20% 20%;
+    --input: 270 20% 20%;
+    --ring: 320 70% 60%;
+
+    /* Custom artistic variables */
+    --gradient-primary: linear-gradient(135deg, hsl(320 70% 60%), hsl(280 60% 60%));
+    --gradient-warm: linear-gradient(135deg, hsl(35 80% 60%), hsl(20 70% 60%));
+    --gradient-hero: linear-gradient(180deg, hsl(270 30% 8%) 0%, hsl(280 25% 12%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', sans-serif;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Crimson Pro', serif;
+    @apply font-semibold tracking-tight;
+  }
+
+  /* Artistic reading-optimized text */
+  p {
+    @apply leading-relaxed;
+  }
+}
+
+@layer components {
+  /* Artistic card with subtle paper texture feel */
+  .card-artistic {
+    @apply relative overflow-hidden;
+    background: linear-gradient(
+      145deg,
+      hsl(var(--card)) 0%,
+      hsl(var(--card) / 0.95) 100%
+    );
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.05),
+      0 4px 12px rgba(0, 0, 0, 0.03),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  .card-artistic::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none opacity-30;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  }
+
+  /* Gradient text for artistic headings */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  /* Warm glowing button */
+  .btn-artistic {
+    @apply relative overflow-hidden transition-all duration-300;
+    background-image: var(--gradient-primary);
+    box-shadow: 0 4px 15px hsl(320 70% 50% / 0.3);
+  }
+
+  .btn-artistic:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px hsl(320 70% 50% / 0.4);
+  }
+
+  /* Decorative illustration frame */
+  .frame-illustration {
+    @apply relative;
+    border: 2px solid hsl(var(--border));
+    box-shadow:
+      inset 0 0 20px rgba(0, 0, 0, 0.02),
+      0 4px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .frame-illustration::after {
+    content: '';
+    @apply absolute inset-3 pointer-events-none;
+    border: 1px solid hsl(var(--border));
+  }
+
+  /* Floating decorative elements */
+  .float-decoration {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+
+  /* Smooth page transitions */
+  .page-transition {
+    @apply transition-opacity transition-transform duration-500 ease-out;
+  }
+
+  /* Artistic hover effect for cards */
+  .hover-artistic {
+    @apply transition-all duration-300;
+  }
+
+  .hover-artistic:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.08),
+      0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Quill/pen decoration for literary feel */
+  .quill-divider {
+    @apply relative flex items-center justify-center py-6;
+  }
+
+  .quill-divider::before,
+  .quill-divider::after {
+    content: '';
+    @apply flex-1 border-t border-border;
+  }
+
+  .quill-divider::after {
+    @apply ml-4;
+  }
+
+  .quill-divider::before {
+    @apply mr-4;
+  }
+
+  /* Book spine effect for sidebar */
+  .book-spine {
+    @apply relative;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--card)) 0%,
+      hsl(var(--card) / 0.98) 10%,
+      hsl(var(--card)) 100%
+    );
+    box-shadow: inset -4px 0 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .book-spine::before {
+    content: '';
+    @apply absolute left-0 top-0 bottom-0 w-1;
+    background: linear-gradient(
+      180deg,
+      hsl(320 50% 50%),
+      hsl(280 50% 50%),
+      hsl(320 50% 50%)
+    );
+  }
+}
+
+@layer utilities {
+  /* Artistic text shadow for headings */
+  .text-shadow-artistic {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Warm glow effect */
+  .glow-warm {
+    box-shadow: 0 0 30px hsl(35 80% 55% / 0.2);
+  }
+
+  /* Creative gradient backgrounds */
+  .bg-gradient-artistic {
+    background-image:
+      radial-gradient(ellipse at 20% 30%, hsl(320 60% 90% / 0.5) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, hsl(35 60% 90% / 0.5) 0%, transparent 50%);
+  }
+
+  .dark .bg-gradient-artistic {
+    background-image:
+      radial-gradient(ellipse at 20% 30%, hsl(320 40% 20% / 0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, hsl(35 40% 20% / 0.3) 0%, transparent 50%);
+  }
+
+  /* Ink wash effect */
+  .ink-wash {
+    background: linear-gradient(
+      135deg,
+      transparent 0%,
+      hsl(var(--muted) / 0.3) 50%,
+      transparent 100%
+    );
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-8px); }
+    60% { transform: translateY(-4px); }
+  }
+
+  /* Entrance animations */
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Staggered animation delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
